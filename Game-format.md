@@ -33,14 +33,18 @@ is the name for an item that will be added to player's inventory
 ##### has_item
 checks for the item in player's inventory and removes it
 
+
+## Note
 Some points to take:
 - If the prompt has no actions, the program will exit
 - Name in the `game` block == name when selecting actions
 
+## Example
 Check the example file for a practic use:
 ```yaml
 meta: # make sure every key is in lowercase
   name: "My Text Adventure" # Game name
+  id: "examplegame" # An original game ID (please try to be original)
   creator: "hernik" # Your name as a creator
 
 game: # here goes all the game logic
@@ -61,8 +65,28 @@ game: # here goes all the game logic
   beer:
       description: "Order beer"
       text: "You order some &ebeer"
-      add_inventory: "Beer" # add something to inventory
+      add_item: "Beer" # add something to inventory
+      actions:
+        - do_something
   nothing:
     description: "Do nothing"
     text: "You sit and wait..."
+    actions:
+      - drink
+      - leave
+  do_something:
+    description: "Continue"
+    text: "You start to feel bored."
+    actions:
+      - drink
+      - leave
+  drink:
+    has_item: ["Beer"] # item names are case-sensitive
+    description: "Drink beer"
+    text: "You take a sip of your cold &eBeer"
+    actions:
+      - leave
+  leave:
+    description: "Leave"
+    text: "You decide to leave."
 ```
